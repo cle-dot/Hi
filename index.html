@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Go Out With Me? 💕</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="container">
+        <!-- Screen 1: Initial Ask -->
+        <div id="screen-1" class="screen active">
+            <div class="card">
+                <img src="https://media.giphy.com/media/l0HlTy9x8FZo0XO1i/giphy.gif" alt="Heart GIF" class="hero-gif">
+                <h1>Hi <input type="text" id="name-input" class="name-input" placeholder="Enter her name..."></h1>
+                <h2>Will you go out with me tomorrow? 💕</h2>
+                <div class="button-container">
+                    <button id="yes-btn" class="btn btn-yes" onclick="handleYes()">YES! 🎉</button>
+                    <button id="no-btn" class="btn btn-no" onclick="handleNo()">No</button>
+                </div>
+                <p id="no-counter" class="hidden">Attempts: <span id="count">0</span>/5</p>
+            </div>
+        </div>
+
+        <!-- Screen 2: Success (after YES) -->
+        <div id="screen-2" class="screen">
+            <div class="card">
+                <img src="https://media.giphy.com/media/g9GznKK0ZX9b7gi1G6/giphy.gif" alt="Yay GIF" class="hero-gif">
+                <h1>Yayy! 🥰</h1>
+                <p class="subtitle">Let's plan an amazing date!</p>
+                <button class="btn btn-continue" onclick="goToScreen(3)">Next Step →</button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Time Selection -->
+        <div id="screen-3" class="screen">
+            <div class="card">
+                <h1>What time works for you? ⏰</h1>
+                <p class="subtitle">Choose your preferred time</p>
+                <input type="time" id="time-input" class="time-input">
+                <button class="btn btn-continue" onclick="goToScreen(4)">Next →</button>
+            </div>
+        </div>
+
+        <!-- Screen 4: Food Selection -->
+        <div id="screen-4" class="screen">
+            <div class="card">
+                <h1>What do you want to eat? 🍽️</h1>
+                <p class="subtitle">Pick your favorite</p>
+                <div class="choices-grid">
+                    <div class="choice-card" onclick="selectFood(this, 'Pizza')">
+                        <img src="https://media.giphy.com/media/l0MewtgQKPEYtTmFG/giphy.gif" alt="Pizza">
+                        <p>Pizza 🍕</p>
+                    </div>
+                    <div class="choice-card" onclick="selectFood(this, 'Sushi')">
+                        <img src="https://media.giphy.com/media/mlnlQvbvSR0DVJDQNu/giphy.gif" alt="Sushi">
+                        <p>Sushi 🍣</p>
+                    </div>
+                    <div class="choice-card" onclick="selectFood(this, 'Burger')">
+                        <img src="https://media.giphy.com/media/l0HkDtDiIWEjvKjRS/giphy.gif" alt="Burger">
+                        <p>Burger 🍔</p>
+                    </div>
+                    <div class="choice-card" onclick="selectFood(this, 'Dessert')">
+                        <img src="https://media.giphy.com/media/l0HlGdU0HVHw0XO1i/giphy.gif" alt="Dessert">
+                        <p>Dessert 🍰</p>
+                    </div>
+                </div>
+                <button class="btn btn-continue" onclick="goToScreen(5)" id="food-btn" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Screen 5: Activity Selection -->
+        <div id="screen-5" class="screen">
+            <div class="card">
+                <h1>What do you want to do? 🎮</h1>
+                <p class="subtitle">Choose an activity</p>
+                <div class="choices-grid">
+                    <div class="choice-card" onclick="selectActivity(this, 'Movie')">
+                        <img src="https://media.giphy.com/media/l0HlNGy9x8FZo0XO1i/giphy.gif" alt="Movie">
+                        <p>Watch a Movie 🎬</p>
+                    </div>
+                    <div class="choice-card" onclick="selectActivity(this, 'Walk')">
+                        <img src="https://media.giphy.com/media/l0HlKxAFQ1gfwvvhC/giphy.gif" alt="Walk">
+                        <p>Take a Walk 🚶</p>
+                    </div>
+                    <div class="choice-card" onclick="selectActivity(this, 'Game')">
+                        <img src="https://media.giphy.com/media/l0HlUaQ6vIZrVvsNi/giphy.gif" alt="Game">
+                        <p>Play Games 🎮</p>
+                    </div>
+                    <div class="choice-card" onclick="selectActivity(this, 'Picnic')">
+                        <img src="https://media.giphy.com/media/l0HlT7ELIOeMnoWdq/giphy.gif" alt="Picnic">
+                        <p>Have a Picnic 🧺</p>
+                    </div>
+                </div>
+                <button class="btn btn-continue" onclick="goToScreen(6)" id="activity-btn" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Screen 6: Confirmation -->
+        <div id="screen-6" class="screen">
+            <div class="card">
+                <h1>Confirm Your Date! 💑</h1>
+                <p class="subtitle">Here's what we planned:</p>
+                <div class="confirmation-details">
+                    <div class="detail-row">
+                        <span class="label">⏰ Time:</span>
+                        <span class="value" id="confirm-time">--:--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">🍽️ Food:</span>
+                        <span class="value" id="confirm-food">Not selected</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">🎮 Activity:</span>
+                        <span class="value" id="confirm-activity">Not selected</span>
+                    </div>
+                </div>
+                <div class="button-container">
+                    <button class="btn btn-yes" onclick="confirmDate()">Confirm! ✅</button>
+                    <button class="btn btn-secondary" onclick="goToScreen(3)">Edit ✏️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 7: Final Confirmation -->
+        <div id="screen-7" class="screen">
+            <div class="card">
+                <img src="https://media.giphy.com/media/l0HlDtU9YsHWKDkRi/giphy.gif" alt="Love GIF" class="hero-gif">
+                <h1>It's a Date! 💕</h1>
+                <p class="subtitle">See you tomorrow at <span id="final-time">--:--</span></p>
+                <p class="subtitle">We'll go for <span id="final-food">--</span> and <span id="final-activity">--</span>!</p>
+                <p class="tagline">I can't wait! 😊</p>
+            </div>
+        </div>
+
+        <!-- Screen 8: Sad (all NO's clicked) -->
+        <div id="screen-8" class="screen">
+            <div class="card">
+                <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Sad GIF" class="hero-gif">
+                <h1>Aww... 😢</h1>
+                <p class="subtitle">Maybe next time?</p>
+                <button class="btn btn-secondary" onclick="goToScreen(1)">Try Again? 💔</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
